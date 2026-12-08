@@ -5,10 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đang chuyển hướng...</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=https://tamquan.gialai.gov.vn/danh-muc-phai-tren/moc-khoa-an-ninh-so-mot-cham-van-tien-ich">
-  <script>location.replace("https://tamquan.gialai.gov.vn/danh-muc-phai-tren/moc-khoa-an-ninh-so-mot-cham-van-tien-ich");</script>
+
+  <script>
+    // 1. VỊ TRÍ SỬA LINK DÀNH CHO TỰ ĐỘNG CHUYỂN HƯỚNG
+    var targetUrl = "https://tamquan.gialai.gov.vn/danh-muc-phai-tren/moc-khoa-an-ninh-so-mot-cham-van-tien-ich"; // ---> SỬA LINK Ở ĐÂY (Vị trí 1) <---
+
+    var redirected = false;
+
+    function doRedirect() {
+      if (!redirected) {
+        redirected = true;
+        window.location.replace(targetUrl);
+      }
+    }
+
+    // Gọi API đếm lượt quét trước khi chuyển
+    fetch('https://api.countapi.xyz/hit/tam-quan-gialai/moc-khoa-an-ninh')
+      .then(function() {
+        doRedirect();
+      })
+      .catch(function() {
+        doRedirect();
+      });
+
+    // Trì hoãn tối đa 800ms phòng trường hợp mạng chậm
+    setTimeout(doRedirect, 800);
+  </script>
 </head>
 <body>
-  <p>Đang chuyển hướng... <a href="https://tamquan.gialai.gov.vn/danh-muc-phai-tren/moc-khoa-an-ninh-so-mot-cham-van-tien-ich">Bấm vào đây</a> nếu trang không tự chuyển.</p>
+  <!-- 2. VỊ TRÍ SỬA LINK DÀNH CHO NGƯỜI DÙNG BẤM THỦ CÔNG -->
+  <p>Đang chuyển hướng đến trang Móc khóa An ninh số... <a href="https://tamquan.gialai.gov.vn/danh-muc-phai-tren/moc-khoa-an-ninh-so-mot-cham-van-tien-ich">Bấm vào đây</a> nếu hệ thống không tự chuyển.</p> <!-- ---> SỬA LINK Ở ĐÂY (Vị trí 2) <---
 </body>
 </html>
